@@ -1,0 +1,255 @@
+{
+  "content": {
+    "brand": {
+      "siteName": "SlapTite",
+      "metaTitle": "SlapTite | Interchangeable Magnetic Emblem Caps: Coming Soon",
+      "metaDescription": "SlapTite is launching soon: ball caps and snapbacks with interchangeable magnetic emblems. Our headwear lets you switch up logos because your style should always stay flexible.",
+      "bannerLogoUrl": "/assets/aistudio/Gemini_Generated_Image_7d7c0a7ae00280cb_ed29bfa3.png",
+      "bannerLogoHeight": 86,
+      "bannerLogoHeightMobile": 52,
+      "footerLogoUrl": "logofile.png",
+      "preloaderLogoUrl": "logofile.png",
+      "preloaderTagline": "INTERCHANGEABLE MAGNETIC EMBLEMS",
+      "contactEmail": "info@slaptite.com",
+      "copyrightText": "© SlapTite. All rights reserved.",
+      "howItWorksVideoUrl": "",
+      "autoPopupEnabled": true,
+      "autoPopupDelaySec": 5
+    },
+    "navigation": {
+      "links": [
+        {
+          "id": "nav-concept",
+          "num": "01",
+          "label": "Concept",
+          "href": "#the-concept"
+        },
+        {
+          "id": "nav-swap",
+          "num": "02",
+          "label": "The Swap",
+          "href": "#the-swap"
+        },
+        {
+          "id": "nav-launching",
+          "num": "03",
+          "label": "Launching",
+          "href": "#whats-launching"
+        }
+      ],
+      "ctaLabel": "Join the Waitlist"
+    },
+    "hero": {
+      "comingSoonLabel": "Coming Soon",
+      "headlineLine1": "YOUR CAP.",
+      "headlineLine2": "YOUR LOGO.",
+      "headlineLine3": "SWAP IT ANYTIME.",
+      "subtitle": "Our headwear lets you switch up logos because your style should always stay flexible.",
+      "primaryCta": "Get Early Access",
+      "secondaryCta": "Watch it work",
+      "cornerTag": "Interchangeable Magnetic Emblems",
+      "imageUrl": "/assets/aistudio/Gemini_Generated_Image_fa247780932f86d8__1__0a08e7a6.jpeg",
+      "imageAlt": "SlapTite front-facing structured black snapback cap on a clean studio backdrop ready for an interchangeable magnetic emblem",
+      "emblemCalibration": {
+        "x": 69.2,
+        "y": 44.6,
+        "width": 12.2,
+        "rotate": 0,
+        "rotateY": 0,
+        "skewY": 0
+      }
+    },
+    "marquee": [
+      {
+        "id": "mq-1",
+        "text": "INTERCHANGEABLE",
+        "outline": false
+      },
+      {
+        "id": "mq-2",
+        "text": "MAGNETIC",
+        "outline": true
+      },
+      {
+        "id": "mq-3",
+        "text": "YOUR LOGO",
+        "outline": false
+      },
+      {
+        "id": "mq-4",
+        "text": "YOUR STYLE",
+        "outline": true
+      },
+      {
+        "id": "mq-5",
+        "text": "SWAP ANYTIME",
+        "outline": false
+      }
+    ],
+    "concept": {
+      "eyebrow": "01 / THE CONCEPT",
+      "watermark": "SLAP",
+      "statementBefore": "One cap. Endless identities. SlapTite uses hidden magnets so your emblem ",
+      "statementAccent": "slaps on, pulls off,",
+      "statementAfter": " and never gets in the way of your style.",
+      "imageUrl": "concept-slap.jpg",
+      "imageAlt": "Hand placing a rigid geometric SlapTite magnetic emblem onto the front panel of a black cap",
+      "tiles": [
+        {
+          "id": "tile-1",
+          "title": "SLAPS ON",
+          "description": "Seats crisp and flush onto the front crown in one quick snap."
+        },
+        {
+          "id": "tile-2",
+          "title": "PULLS OFF",
+          "description": "Lifts clean from the crown with zero residue or wear."
+        },
+        {
+          "id": "tile-3",
+          "title": "SWAPS ANYTIME",
+          "description": "Change your look in seconds while keeping the same favorite cap."
+        }
+      ]
+    },
+    "swap": {
+      "eyebrow": "02 / THE SWAP",
+      "headingSolid": "SLAP IT ON.",
+      "headingOutline": "PULL IT OFF.",
+      "capImageUrl": "cap-base.jpg",
+      "capImageAlt": "Structured black SlapTite snapback cap ready for interchangeable magnetic emblem badges",
+      "tickerText": "HIDDEN MAGNETIC SYSTEM • ZERO ADHESIVE • INTERCHANGEABLE BADGES • CAPS ONLY •",
+      "emblems": [
+        {
+          "id": "shield",
+          "key": "SHIELD",
+          "name": "THE SHIELD",
+          "sub": "Beveled red, white, and charcoal crest emblem",
+          "accent": "#E8334A"
+        },
+        {
+          "id": "hexagon",
+          "key": "HEXAGON",
+          "name": "THE HEXAGON",
+          "sub": "Faceted geometric cube emblem in gold, white, and red",
+          "accent": "#C9CED6"
+        },
+        {
+          "id": "circle",
+          "key": "CIRCLE",
+          "name": "THE CIRCLE",
+          "sub": "Layered round target emblem in bone, red, and charcoal",
+          "accent": "#C8A44D"
+        }
+      ],
+      "emblemCalibration": {
+        "x": 49.9,
+        "y": 45.8,
+        "width": 19,
+        "rotate": 0,
+        "rotateY": 0,
+        "skewY": 0
+      }
+    },
+    "launching": {
+      "eyebrow": "03 / WHAT'S LAUNCHING",
+      "heading": "THE FIRST DROP.",
+      "description": "Built exclusively for ball caps and snapbacks with rigid, interchangeable magnetic emblems.",
+      "products": [
+        {
+          "id": "prod-1",
+          "num": "01",
+          "title": "Ball Caps with Removable Logos",
+          "description": "Clean structured crown engineered with hidden magnetic backing so any badge seats flush up front.",
+          "imageUrl": "hero-product.jpg",
+          "imageAlt": "SlapTite structured black ball cap wearing a crisp geometric red, bone, and charcoal magnetic emblem",
+          "ribbon": "HERO PRODUCT",
+          "waitlistInterest": "Ball Caps",
+          "ctaLabel": "Notify me"
+        },
+        {
+          "id": "prod-2",
+          "num": "02",
+          "title": "Snapback Caps",
+          "description": "Flat-brim snapback silhouettes built for everyday street rotation and quick emblem changes.",
+          "imageUrl": "lifestyle-street.jpg",
+          "imageAlt": "Man in white hoodie wearing a navy SlapTite snapback cap against urban concrete",
+          "ribbon": "",
+          "waitlistInterest": "Snapback Caps",
+          "ctaLabel": "Notify me"
+        },
+        {
+          "id": "prod-3",
+          "num": "03",
+          "title": "Interchangeable Emblems & Custom Logos",
+          "description": "Sharp beveled emblem badges ready to slap on solo, collect in sets, or build around your own logo.",
+          "imageUrl": "emblems-flatlay.jpg",
+          "imageAlt": "Collection of slim rigid flat-faced magnetic emblem badges arranged beside a black cap and a white cap",
+          "ribbon": "",
+          "waitlistInterest": "Custom Emblems",
+          "ctaLabel": "Notify me"
+        }
+      ]
+    },
+    "howItWorks": {
+      "eyebrow": "04 / HOW IT WORKS",
+      "heading": "THREE MOVES.",
+      "story": "Our headwear lets you switch up logos because your style should always stay flexible.",
+      "imageUrl": "swap-detail.jpg",
+      "imageAlt": "Hand lifting a crisp hexagon magnetic emblem badge cleanly away from a navy SlapTite cap",
+      "steps": [
+        {
+          "id": "step-1",
+          "num": "01",
+          "title": "Pick a Cap",
+          "description": "Start with a structured SlapTite ball cap or snapback in your daily fit."
+        },
+        {
+          "id": "step-2",
+          "num": "02",
+          "title": "Choose Your Emblem",
+          "description": "Grab an interchangeable rigid emblem badge or bring a custom crew logo."
+        },
+        {
+          "id": "step-3",
+          "num": "03",
+          "title": "Slap It On",
+          "description": "Let hidden magnets lock the badge flat in place, then swap whenever your day shifts."
+        }
+      ]
+    },
+    "waitlist": {
+      "eyebrow": "05 / EARLY ACCESS",
+      "heading": "BE FIRST IN LINE.",
+      "subtitle": "Join the launch list and we'll email you the moment SlapTite ball caps, snapbacks, and magnetic emblems drop.",
+      "modalTitle": "BE FIRST IN LINE.",
+      "modalSubtitle": "Join the waitlist and we'll notify you the moment SlapTite launches.",
+      "submitLabel": "Notify Me",
+      "privacyNote": "No spam — just one launch email. Unsubscribe anytime.",
+      "successHeading": "YOU'RE ON THE LIST!",
+      "successCopy": "You're on the list! We'll email you at launch.",
+      "interests": [
+        "Snapback Caps",
+        "Ball Caps",
+        "Custom Emblems",
+        "Team/Corporate Orders",
+        "Gifts"
+      ]
+    },
+    "footer": {
+      "tagline": "Interchangeable Magnetic Emblems — Caps Only.",
+      "social": {
+        "instagram": "https://instagram.com",
+        "tiktok": "https://tiktok.com",
+        "x": "https://x.com"
+      }
+    }
+  },
+  "meta": {
+    "version": 1,
+    "updatedAt": "2026-12-18T16:42:00.467Z"
+  },
+  "waitlist": [],
+  "uploadedMedia": [],
+  "adminPassword": null
+}

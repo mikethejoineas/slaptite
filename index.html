@@ -153,11 +153,11 @@
     }
     .nav-logo-link:hover { opacity: 0.9; transform: translateY(-1px); }
     .nav-logo-img {
-      height: clamp(54px, 5vw, 74px); width: auto; object-fit: contain; display: block;
-      filter: url(#banner-logo-ink);
+      height: var(--banner-logo-h, clamp(68px, 6.2vw, 88px)); width: auto; max-width: 100%;
+      object-fit: contain; display: block;
       transition: height 0.3s var(--ease);
     }
-    .site-nav.is-scrolled .nav-logo-img { height: clamp(44px, 3.8vw, 54px); }
+    .site-nav.is-scrolled .nav-logo-img { height: clamp(48px, 4.2vw, 60px); }
     .nav-center-links {
       display: none; align-items: center; gap: 28px;
       background: rgba(245, 242, 236, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -183,11 +183,13 @@
       border-color: var(--red); box-shadow: 0 8px 24px rgba(232,51,74,0.22); white-space: nowrap;
     }
     @media (max-width: 480px) {
-      .nav-inner { gap: 8px; }
-      .nav-logo-img { height: 42px; }
-      .site-nav.is-scrolled .nav-logo-img { height: 38px; }
-      .nav-actions { gap: 8px; }
-      .nav-cta { padding: 8px 12px; font-size: 0.6rem; letter-spacing: 0.1em; }
+      .site-nav { padding: 10px 0 14px; background: linear-gradient(180deg, rgba(245,242,236,0.94) 0%, rgba(245,242,236,0.78) 70%, rgba(245,242,236,0) 100%); }
+      .site-nav.is-scrolled { padding: 8px 0; background: rgba(245, 242, 236, 0.92); }
+      .nav-inner { gap: 10px; }
+      .nav-logo-img { height: var(--banner-logo-h-mobile, 46px); max-width: 140px; }
+      .site-nav.is-scrolled .nav-logo-img { height: 40px; }
+      .nav-actions { gap: 6px; }
+      .nav-cta { padding: 8px 11px; font-size: 0.58rem; letter-spacing: 0.08em; }
     }
     .nav-cta .btn-bg-sweep { background: var(--ink); }
     .nav-menu-btn {
@@ -748,6 +750,9 @@
     .social-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-dark); background: rgba(255,255,255,0.06); color: var(--silver); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
     .social-btn:hover { background: var(--red); border-color: var(--red); color: var(--white); }
     .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--silver); }
+    .footer-bottom-actions { display: flex; align-items: center; gap: 16px; }
+    .footer-admin-link { color: var(--silver); text-decoration: none; font-size: 0.82rem; opacity: 0.72; transition: opacity 0.2s, color 0.2s; }
+    .footer-admin-link:hover { opacity: 1; color: var(--white); }
     .back-to-top { background: transparent; border: 1px solid rgba(201,206,214,0.28); color: var(--white); min-height: 44px; padding: 8px 18px; border-radius: 999px; font-family: var(--font-display); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
     .back-to-top:hover { background: var(--red); border-color: var(--red); }
 
@@ -797,26 +802,6 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
-    <defs>
-      <filter id="banner-logo-ink" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
-        <feFlood flood-color="#FFFFFF" result="bgWhite"/>
-        <feComposite in="SourceGraphic" in2="bgWhite" operator="over" result="overWhite"/>
-        <feColorMatrix in="overWhite" type="matrix"
-          values="0 0 0 0 0
-                  0 0 0 0 0
-                  0 0 0 0 0
-                  0.333 0.333 0.334 0 0" result="lumAlpha"/>
-        <feComponentTransfer in="lumAlpha" result="whiteMask">
-          <feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0.05 0.92 1"/>
-        </feComponentTransfer>
-        <feFlood flood-color="#14161B" result="inkColor"/>
-        <feComposite in="inkColor" in2="whiteMask" operator="in" result="darkText"/>
-        <feComposite in="darkText" in2="SourceGraphic" operator="over" result="recolored"/>
-        <feComposite in="recolored" in2="SourceAlpha" operator="in"/>
-      </filter>
-    </defs>
-  </svg>
   <div class="film-grain" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
@@ -840,7 +825,7 @@
   <header class="site-nav" id="site-nav">
     <div class="container nav-inner">
       <a href="#hero" class="nav-logo-link" aria-label="SlapTite home">
-        <img src="/assets/aistudio/Gemini_Generated_Image_70249e46b3a8cf77_e2425567.png" alt="SlapTite" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" />
+        <img src="/assets/aistudio/Gemini_Generated_Image_7d7c0a7ae00280cb_ed29bfa3.png" alt="SlapTite" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.hidden=false;" />
         <span class="wordmark-fallback" hidden>SLAPTITE</span>
       </a>
       <nav class="nav-center-links" aria-label="Primary navigation">
@@ -1368,8 +1353,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; SlapTite. All rights reserved.</span>
-        <button type="button" class="back-to-top" id="back-to-top">Back to top &uarr;</button>
+        <span id="footer-copyright">&copy; SlapTite. All rights reserved.</span>
+        <div class="footer-bottom-actions">
+          <a href="/admin" class="footer-admin-link">Manage Site</a>
+          <button type="button" class="back-to-top" id="back-to-top">Back to top &uarr;</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -1485,8 +1473,8 @@
          ===================================================================== */
       const HERO_MODE = "code"; // "code" | "video"
       const HERO_VIDEO_SRC = "";
-      const HOW_IT_WORKS_VIDEO = "";
-      const FORM_ENDPOINT = "";
+      let HOW_IT_WORKS_VIDEO = "";
+      const FORM_ENDPOINT = "/api/waitlist";
 
       const EMBLEM = { x: 49.9, y: 45.8, width: 19, rotate: 0, rotateY: 0, skewY: 0, perspective: 900 };
       const HERO_EMBLEM = { x: 69.2, y: 44.6, width: 12.2, rotate: 0, rotateY: 0, skewY: 0 };
@@ -2695,7 +2683,9 @@
         const payload = {
           name: nameInput ? nameInput.value.trim() : '',
           email,
-          interest: interestSelect ? interestSelect.value : 'Snapback Caps'
+          interest: interestSelect ? interestSelect.value : 'Snapback Caps',
+          company: honeypot ? honeypot.value.trim() : '',
+          source: form.id === 'modal-waitlist-form' ? 'modal' : 'inline'
         };
 
         try {
@@ -2744,18 +2734,370 @@
         });
       });
 
-      /* 5-second Waitlist Auto-Popup (once per session, respects calibration hash) */
+      /* 5-second Waitlist Auto-Popup (once per session, respects calibration hash & CMS toggle) */
+      let cmsAutoPopupEnabled = true;
+      let cmsPopupTimer = null;
       const hashNow = window.location.hash;
       const alreadySeen = getSafeStorage('sessionStorage', 'slaptite_waitlist_seen') === '1' ||
                           getSafeStorage('localStorage', 'slaptite_waitlist_joined') === '1';
-      if (!alreadySeen && hashNow !== '#calibrate' && hashNow !== '#calibrate-hero') {
-        setTimeout(() => {
-          if (!activeModal && !hasSubmittedWaitlist && !isSwapLocked &&
+      function scheduleAutoPopup(delaySec) {
+        if (cmsPopupTimer) clearTimeout(cmsPopupTimer);
+        if (!cmsAutoPopupEnabled || alreadySeen || hashNow === '#calibrate' || hashNow === '#calibrate-hero') return;
+        cmsPopupTimer = setTimeout(() => {
+          if (cmsAutoPopupEnabled && !activeModal && !hasSubmittedWaitlist && !isSwapLocked &&
               getSafeStorage('sessionStorage', 'slaptite_waitlist_seen') !== '1') {
             openWaitlistModal('General Waitlist');
           }
-        }, 5000);
+        }, Math.max(3, Math.min(60, Number(delaySec) || 5)) * 1000);
       }
+      scheduleAutoPopup(5);
+
+      /* =====================================================================
+         LIVE CMS HYDRATION (safe DOM APIs only)
+         ===================================================================== */
+      function safeMediaUrl(raw) {
+        if (typeof raw !== 'string') return '';
+        const t = raw.trim();
+        if (!t) return '';
+        if (t.startsWith('/') && !t.startsWith('//') && !t.includes('..')) return t;
+        if (/^[a-zA-Z0-9._-]+(\/[a-zA-Z0-9._-]+)*$/.test(t) && !t.includes('..')) return t;
+        try {
+          const u = new URL(t);
+          if (u.protocol === 'https:' || u.protocol === 'http:') return u.toString();
+        } catch (_) {}
+        return '';
+      }
+      function safeHrefUrl(raw) {
+        if (typeof raw !== 'string') return '';
+        const t = raw.trim();
+        if (t.startsWith('#') && /^#[a-zA-Z0-9_-]+$/.test(t)) return t;
+        return safeMediaUrl(t);
+      }
+      function setText(el, val) {
+        if (el && typeof val === 'string') el.textContent = val;
+      }
+      function setEyebrowText(el, val) {
+        if (!el || typeof val !== 'string') return;
+        const line = el.querySelector('.eyebrow-line');
+        el.textContent = '';
+        if (line) el.appendChild(line);
+        el.appendChild(document.createTextNode(val));
+      }
+
+      function applyCmsContent(c) {
+        if (!c || typeof c !== 'object') return;
+        if (c.brand) {
+          if (typeof c.brand.metaTitle === 'string' && c.brand.metaTitle) {
+            document.title = c.brand.metaTitle;
+          }
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc && typeof c.brand.metaDescription === 'string') {
+            metaDesc.setAttribute('content', c.brand.metaDescription);
+          }
+          if (typeof c.brand.bannerLogoHeight === 'number') {
+            document.documentElement.style.setProperty('--banner-logo-h', c.brand.bannerLogoHeight + 'px');
+          }
+          if (typeof c.brand.bannerLogoHeightMobile === 'number') {
+            document.documentElement.style.setProperty('--banner-logo-h-mobile', c.brand.bannerLogoHeightMobile + 'px');
+          }
+          const navLogo = document.querySelector('.nav-logo-img');
+          const navUrl = safeMediaUrl(c.brand.bannerLogoUrl);
+          if (navLogo && navUrl) { navLogo.setAttribute('src', navUrl); navLogo.style.display = 'block'; }
+          const footLogo = document.querySelector('.footer-logo-img');
+          const footUrl = safeMediaUrl(c.brand.footerLogoUrl);
+          if (footLogo && footUrl) { footLogo.setAttribute('src', footUrl); footLogo.style.display = 'block'; }
+          const preLogo = document.querySelector('.preloader-logo');
+          const preUrl = safeMediaUrl(c.brand.preloaderLogoUrl);
+          if (preLogo && preUrl) { preLogo.setAttribute('src', preUrl); }
+          const preMeta = document.querySelector('.preloader-meta span:first-child');
+          setText(preMeta, c.brand.preloaderTagline);
+          if (typeof c.brand.contactEmail === 'string' && c.brand.contactEmail) {
+            document.querySelectorAll('.footer-email, .mobile-menu-footer a').forEach((a) => {
+              a.textContent = c.brand.contactEmail;
+              a.setAttribute('href', 'mailto:' + c.brand.contactEmail);
+            });
+          }
+          setText(document.getElementById('footer-copyright'), c.brand.copyrightText);
+          HOW_IT_WORKS_VIDEO = safeMediaUrl(c.brand.howItWorksVideoUrl);
+          cmsAutoPopupEnabled = c.brand.autoPopupEnabled !== false;
+          if (!cmsAutoPopupEnabled && cmsPopupTimer) {
+            clearTimeout(cmsPopupTimer);
+            cmsPopupTimer = null;
+          } else if (typeof c.brand.autoPopupDelaySec === 'number') {
+            scheduleAutoPopup(c.brand.autoPopupDelaySec);
+          }
+        }
+
+        if (c.navigation) {
+          const navCenter = document.querySelector('.nav-center-links');
+          if (navCenter && Array.isArray(c.navigation.links) && c.navigation.links.length) {
+            navCenter.textContent = '';
+            c.navigation.links.forEach((link) => {
+              const a = document.createElement('a');
+              a.setAttribute('href', safeHrefUrl(link.href) || '#hero');
+              const num = document.createElement('span');
+              num.className = 'num';
+              num.textContent = link.num || '';
+              a.appendChild(num);
+              a.appendChild(document.createTextNode(' ' + (link.label || '')));
+              navCenter.appendChild(a);
+            });
+          }
+          setText(document.querySelector('.nav-cta .btn-text'), c.navigation.ctaLabel);
+        }
+
+        if (c.hero) {
+          const cs = document.querySelector('.coming-soon-label span:last-child');
+          setText(cs, c.hero.comingSoonLabel);
+          const hLines = document.querySelectorAll('#hero-headline .hero-line-inner');
+          if (hLines[0]) setText(hLines[0], c.hero.headlineLine1);
+          if (hLines[1]) setText(hLines[1], c.hero.headlineLine2);
+          if (hLines[2]) setText(hLines[2], c.hero.headlineLine3);
+          setText(document.querySelector('.hero-sub'), c.hero.subtitle);
+          setText(document.querySelector('.btn-hero-primary .btn-text'), c.hero.primaryCta);
+          setText(document.getElementById('open-video-btn')?.querySelector('.btn-text'), c.hero.secondaryCta);
+          setText(document.querySelector('.hero-corner-tag'), c.hero.cornerTag);
+          const heroImg = document.getElementById('hero-bg-img');
+          const heroUrl = safeMediaUrl(c.hero.imageUrl);
+          if (heroImg && heroUrl) {
+            heroImg.setAttribute('src', heroUrl);
+            if (typeof c.hero.imageAlt === 'string') heroImg.setAttribute('alt', c.hero.imageAlt);
+          }
+          if (c.hero.emblemCalibration) {
+            Object.assign(HERO_EMBLEM, c.hero.emblemCalibration);
+            if (typeof applyHeroEmblemTransform === 'function') applyHeroEmblemTransform();
+          }
+        }
+
+        if (Array.isArray(c.marquee) && c.marquee.length) {
+          document.querySelectorAll('#marquee-rail .marquee-chunk').forEach((chunk) => {
+            chunk.textContent = '';
+            c.marquee.forEach((item) => {
+              const span = document.createElement('span');
+              if (item.outline) span.className = 'marquee-outline';
+              span.textContent = item.text || '';
+              chunk.appendChild(span);
+              const star = document.createElement('span');
+              star.className = 'marquee-star';
+              star.setAttribute('aria-hidden', 'true');
+              star.textContent = '\u2726';
+              chunk.appendChild(star);
+            });
+          });
+        }
+
+        if (c.concept) {
+          setEyebrowText(document.querySelector('#the-concept .eyebrow'), c.concept.eyebrow);
+          setText(document.getElementById('concept-watermark'), c.concept.watermark);
+          const stmt = document.getElementById('concept-statement');
+          if (stmt) {
+            stmt.textContent = '';
+            stmt.appendChild(document.createTextNode(c.concept.statementBefore || ''));
+            const accent = document.createElement('span');
+            accent.className = 'concept-accent-phrase';
+            accent.textContent = c.concept.statementAccent || '';
+            stmt.appendChild(accent);
+            stmt.appendChild(document.createTextNode(c.concept.statementAfter || ''));
+          }
+          const cImg = document.querySelector('#the-concept .concept-media-frame img');
+          const cUrl = safeMediaUrl(c.concept.imageUrl);
+          if (cImg && cUrl) {
+            cImg.setAttribute('src', cUrl);
+            if (typeof c.concept.imageAlt === 'string') cImg.setAttribute('alt', c.concept.imageAlt);
+          }
+          if (Array.isArray(c.concept.tiles)) {
+            const tileEls = document.querySelectorAll('#the-concept .concept-tile');
+            c.concept.tiles.forEach((t, i) => {
+              if (!tileEls[i]) return;
+              setText(tileEls[i].querySelector('.concept-tile-head span'), t.title);
+              setText(tileEls[i].querySelector('.concept-tile-desc'), t.description);
+            });
+          }
+        }
+
+        if (c.swap) {
+          setEyebrowText(document.querySelector('#the-swap .eyebrow'), c.swap.eyebrow);
+          const swapH = document.querySelector('#the-swap .swap-heading');
+          if (swapH) {
+            swapH.textContent = '';
+            swapH.appendChild(document.createTextNode((c.swap.headingSolid || '') + ' '));
+            const out = document.createElement('span');
+            out.className = 'outline';
+            out.textContent = c.swap.headingOutline || '';
+            swapH.appendChild(out);
+          }
+          const capImg = document.getElementById('swap-cap-img');
+          const capUrl = safeMediaUrl(c.swap.capImageUrl);
+          if (capImg && capUrl) {
+            capImg.setAttribute('src', capUrl);
+            if (typeof c.swap.capImageAlt === 'string') capImg.setAttribute('alt', c.swap.capImageAlt);
+          }
+          if (typeof c.swap.tickerText === 'string' && c.swap.tickerText) {
+            document.querySelectorAll('.swap-ticker-track span').forEach((s) => {
+              s.textContent = c.swap.tickerText;
+            });
+          }
+          if (Array.isArray(c.swap.emblems)) {
+            c.swap.emblems.forEach((em, i) => {
+              if (!EMBLEMS[i]) return;
+              if (em.key) EMBLEMS[i].key = em.key;
+              if (em.name) EMBLEMS[i].name = em.name;
+              if (em.sub) EMBLEMS[i].sub = em.sub;
+              if (em.accent) EMBLEMS[i].accent = em.accent;
+              const chipLabel = document.querySelector(`.swap-chip[data-swap-step="${i}"] .swap-chip-label`);
+              if (chipLabel && em.key) chipLabel.textContent = em.key;
+            });
+            const activeName = document.getElementById('swap-active-name');
+            const activeSub = document.getElementById('swap-caption-sub');
+            const bgName = document.getElementById('swap-bg-name');
+            const cur = typeof currentSwapIdx === 'number' ? currentSwapIdx : 0;
+            if (EMBLEMS[cur]) {
+              setText(activeName, EMBLEMS[cur].name);
+              setText(activeSub, EMBLEMS[cur].sub);
+              setText(bgName, EMBLEMS[cur].key);
+            }
+          }
+          if (c.swap.emblemCalibration) {
+            Object.assign(EMBLEM, c.swap.emblemCalibration);
+            if (typeof applySwapEmblemTransform === 'function') applySwapEmblemTransform();
+          }
+        }
+
+        if (c.launching) {
+          setEyebrowText(document.querySelector('#whats-launching .eyebrow'), c.launching.eyebrow);
+          setText(document.querySelector('#whats-launching .section-title-lg'), c.launching.heading);
+          setText(document.querySelector('#whats-launching .launching-head > p'), c.launching.description);
+          const track = document.getElementById('launching-track');
+          if (track && Array.isArray(c.launching.products) && c.launching.products.length) {
+            track.textContent = '';
+            c.launching.products.forEach((prod, idx) => {
+              const card = document.createElement('article');
+              card.className = 'launch-card' + (idx === 0 || prod.ribbon ? ' is-hero-product' : '');
+              card.setAttribute('data-cursor-label', 'VIEW');
+              if (prod.ribbon) {
+                const rib = document.createElement('span');
+                rib.className = 'hero-ribbon';
+                rib.textContent = prod.ribbon;
+                card.appendChild(rib);
+              }
+              const media = document.createElement('div');
+              media.className = 'launch-media';
+              const img = document.createElement('img');
+              img.setAttribute('src', safeMediaUrl(prod.imageUrl) || 'hero-product.jpg');
+              img.setAttribute('alt', prod.imageAlt || prod.title || 'SlapTite product');
+              img.setAttribute('loading', 'lazy');
+              if ((prod.imageUrl || '').includes('lifestyle-street')) img.className = 'object-top-portrait';
+              media.appendChild(img);
+              card.appendChild(media);
+
+              const body = document.createElement('div');
+              body.className = 'launch-body';
+              const top = document.createElement('div');
+              const num = document.createElement('div');
+              num.className = 'launch-num';
+              num.textContent = prod.num || String(idx + 1).padStart(2, '0');
+              const title = document.createElement('h3');
+              title.className = 'launch-title';
+              title.textContent = prod.title || '';
+              const desc = document.createElement('p');
+              desc.className = 'launch-desc';
+              desc.textContent = prod.description || '';
+              top.appendChild(num);
+              top.appendChild(title);
+              top.appendChild(desc);
+
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'launch-link';
+              btn.style.cssText = 'background:transparent;border:0;text-align:left;cursor:pointer;';
+              btn.textContent = (prod.ctaLabel || 'Notify me') + ' \u2192';
+              btn.addEventListener('click', () => openWaitlistModal(prod.waitlistInterest || 'General Waitlist'));
+
+              body.appendChild(top);
+              body.appendChild(btn);
+              card.appendChild(body);
+              track.appendChild(card);
+            });
+          }
+        }
+
+        if (c.howItWorks) {
+          setEyebrowText(document.querySelector('#how-it-works .eyebrow'), c.howItWorks.eyebrow);
+          setText(document.querySelector('#how-it-works .section-title-lg'), c.howItWorks.heading);
+          setText(document.querySelector('#how-it-works .how-story'), c.howItWorks.story);
+          const hImg = document.querySelector('#how-it-works .how-media-frame img');
+          const hUrl = safeMediaUrl(c.howItWorks.imageUrl);
+          if (hImg && hUrl) {
+            hImg.setAttribute('src', hUrl);
+            if (typeof c.howItWorks.imageAlt === 'string') hImg.setAttribute('alt', c.howItWorks.imageAlt);
+          }
+          if (Array.isArray(c.howItWorks.steps)) {
+            const stepEls = document.querySelectorAll('#how-steps .how-step');
+            c.howItWorks.steps.forEach((step, idx) => {
+              const li = stepEls[idx];
+              if (!li) return;
+              const h3 = li.querySelector('.how-step-title');
+              if (h3) {
+                h3.textContent = '';
+                const sp = document.createElement('span');
+                sp.className = 'idx';
+                sp.textContent = step.num || String(idx + 1).padStart(2, '0');
+                h3.appendChild(sp);
+                h3.appendChild(document.createTextNode(' ' + (step.title || '')));
+              }
+              setText(li.querySelector('.how-step-desc'), step.description);
+            });
+          }
+        }
+
+        if (c.waitlist) {
+          setEyebrowText(document.querySelector('#waitlist .eyebrow'), c.waitlist.eyebrow);
+          setText(document.querySelector('.waitlist-mega-title'), c.waitlist.heading);
+          setText(document.querySelector('.waitlist-sub'), c.waitlist.subtitle);
+          setText(document.getElementById('waitlist-modal-title'), c.waitlist.modalTitle);
+          setText(document.querySelector('#waitlist-modal .modal-sub'), c.waitlist.modalSubtitle);
+          document.querySelectorAll('[data-submit-btn] .btn-text').forEach((el) => setText(el, c.waitlist.submitLabel));
+          document.querySelectorAll('.privacy-note').forEach((el) => setText(el, c.waitlist.privacyNote));
+          document.querySelectorAll('.success-heading').forEach((el) => setText(el, c.waitlist.successHeading));
+          document.querySelectorAll('.success-copy').forEach((el) => setText(el, c.waitlist.successCopy));
+          if (Array.isArray(c.waitlist.interests) && c.waitlist.interests.length) {
+            document.querySelectorAll('select[name="interest"]').forEach((sel) => {
+              const current = sel.value;
+              sel.textContent = '';
+              c.waitlist.interests.forEach((optLabel) => {
+                const opt = document.createElement('option');
+                opt.value = optLabel;
+                opt.textContent = optLabel;
+                sel.appendChild(opt);
+              });
+              if (c.waitlist.interests.includes(current)) sel.value = current;
+            });
+          }
+        }
+
+        if (c.footer) {
+          setText(document.querySelector('.footer-tagline'), c.footer.tagline);
+          if (c.footer.social) {
+            const setSocial = (label, raw) => {
+              const a = document.querySelector(`.social-btn[aria-label="${label}"]`);
+              if (!a) return;
+              const u = safeHrefUrl(raw);
+              if (u) { a.setAttribute('href', u); a.style.display = 'inline-flex'; }
+              else { a.style.display = 'none'; }
+            };
+            setSocial('SlapTite on Instagram', c.footer.social.instagram);
+            setSocial('SlapTite on TikTok', c.footer.social.tiktok);
+            setSocial('SlapTite on X', c.footer.social.x);
+          }
+        }
+      }
+
+      fetch('/api/cms/public', { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.content) applyCmsContent(data.content);
+        })
+        .catch(() => {});
     })();
   </script>
 </body>
